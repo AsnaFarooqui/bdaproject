@@ -1,7 +1,8 @@
-# producer/train_distributions.py
-import pandas as pd
+"""Learn order patterns from the Olist dataset and save them to models/stats.json."""
 import json
 from pathlib import Path
+
+import pandas as pd
 
 DATA_PATH = Path("../data/kaggle/olist")
 

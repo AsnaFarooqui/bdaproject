@@ -1,10 +1,11 @@
-# producer/generator.py
-import os
+"""Send simulated orders to Kafka, using distributions learned from the Olist dataset."""
 import json
+import os
 import time
 import uuid
-import numpy as np
 from datetime import datetime
+
+import numpy as np
 from kafka import KafkaProducer
 
 # Load learned stats
@@ -45,10 +46,7 @@ def generate_order():
         ),
         "items": items,
         "payment_value": round(
-            np.random.normal(
-                stats["payment_mean"],
-                stats["payment_std"]
-            ), 2
+            sum(item["price"] * item["quantity"] for item in items), 2
         )
     }
 

@@ -1,10 +1,11 @@
-from flask import Flask, jsonify, request, render_template
+import os
+
+from flask import Flask, jsonify, render_template, request
 from pymongo import MongoClient
-from datetime import datetime
 
 app = Flask(__name__)
 
-MONGO_URI = "mongodb://mongo:27017"
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://mongo:27017")
 client = MongoClient(MONGO_URI)
 
 db = client["bda_project"]
@@ -41,7 +42,7 @@ def get_kpi_data():
     if state:
         query["customer_state"] = state
 
-    docs = list(kpi_col.find(query).sort("minute", -1).limit(200))
+    docs = list(kpi_col.find(query).sort("minute", -1).limit(2000))
 
     for d in docs:
         d["_id"] = str(d["_id"])
@@ -51,7 +52,4 @@ def get_kpi_data():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
-
-
-
+    app.run(host="0.0.0.0", port=5000)

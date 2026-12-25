@@ -1,12 +1,13 @@
-import time
 import json
 import os
+import time
+
 from kafka import KafkaConsumer
 from kafka.errors import NoBrokersAvailable
 from pymongo import MongoClient
 
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:9092")
-MONGO_URI = os.getenv("MONGO_URI", "mongo://mongo:27017")
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://mongo:27017")
 
 mongo_client = MongoClient(MONGO_URI)
 db = mongo_client["bda_project"]
