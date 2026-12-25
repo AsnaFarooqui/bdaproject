@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+
+# Airflow runtime files
+airflow/logs/
+
+# Olist dataset, download from Kaggle (see README.md)
+data/
